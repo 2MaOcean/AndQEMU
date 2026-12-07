@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#10141C</color>
+    <color name="bg2">#171C27</color>
+    <color name="bg3">#1E2532</color>
+    <color name="stroke">#2A3342</color>
+    <color name="text">#E6EAF2</color>
+    <color name="text_dim">#8B94A7</color>
+    <color name="accent">#5B9CFF</color>
+    <color name="good">#3FC878</color>
+    <color name="warn">#E8B33F</color>
+    <color name="bad">#E86060</color>
+    <color name="chip_run">#1C3A2A</color>
+    <color name="chip_pause">#3A321C</color>
+</resources>

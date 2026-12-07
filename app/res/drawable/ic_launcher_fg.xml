@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 显示器外框 -->
+    <path android:fillColor="#5B9CFF"
+        android:pathData="M30,34 L78,34 A4,4 0 0 1 82,38 L82,70 A4,4 0 0 1 78,74 L30,74 A4,4 0 0 1 26,70 L26,38 A4,4 0 0 1 30,34 Z M32,40 L32,68 L76,68 L76,40 Z"/>
+    <!-- 底座 -->
+    <path android:fillColor="#5B9CFF"
+        android:pathData="M46,74 L62,74 L62,80 L70,80 L70,84 L38,84 L38,80 L46,80 Z"/>
+    <!-- 屏幕里的 Q -->
+    <path android:fillColor="#5B9CFF"
+        android:pathData="M54,42 m-11,0 a11,11 0 1 1 22,0 a11,11 0 1 1 -22,0 M54,45 m-8,0 a8,8 0 1 0 16,0 a8,8 0 1 0 -16,0"/>
+    <path android:fillColor="#5B9CFF"
+        android:pathData="M57,50 L64,57 L61,60 L54,53 Z"/>
+</vector>

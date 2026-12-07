@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:paddingLeft="20dp" android:paddingRight="20dp"
+    android:paddingTop="10dp" android:paddingBottom="6dp"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="名称" android:textColor="@color/text_dim" android:textSize="12sp"/>
+        <EditText android:id="@+id/et_name"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:singleLine="true" android:textColor="@color/text"
+            android:backgroundTint="@color/stroke"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:paddingTop="6dp">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="系统" android:textColor="@color/text_dim" android:textSize="12sp"/>
+                <Spinner android:id="@+id/sp_arch"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:backgroundTint="@color/stroke"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:orientation="vertical"
+                android:paddingLeft="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="内存" android:textColor="@color/text_dim" android:textSize="12sp"/>
+                <Spinner android:id="@+id/sp_mem"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:backgroundTint="@color/stroke"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:orientation="vertical"
+                android:paddingLeft="10dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="CPU" android:textColor="@color/text_dim" android:textSize="12sp"/>
+                <Spinner android:id="@+id/sp_smp"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:backgroundTint="@color/stroke"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="光盘 (ide1)" android:textColor="@color/text_dim" android:textSize="12sp"
+            android:paddingTop="10dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/tv_cd"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:singleLine="true" android:ellipsize="middle"
+                android:textColor="@color/text" android:textSize="13sp"
+                android:text="（空）"/>
+            <Button android:id="@+id/btn_cd_import" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/import_iso"/>
+            <Button android:id="@+id/btn_cd_clear" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:text="@string/clear_slot"/>
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="硬盘A (ide0)" android:textColor="@color/text_dim" android:textSize="12sp"
+            android:paddingTop="10dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/tv_hda"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:singleLine="true" android:ellipsize="middle"
+                android:textColor="@color/text" android:textSize="13sp"
+                android:text="（空）"/>
+            <Button android:id="@+id/btn_hda_import" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/import_hda"/>
+            <Button android:id="@+id/btn_hda_create" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:text="@string/create_disk"/>
+            <Button android:id="@+id/btn_hda_clear" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:text="@string/clear_slot"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:paddingTop="4dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="大小" android:textColor="@color/text_dim" android:textSize="12sp"/>
+            <EditText android:id="@+id/et_disk_gb"
+                android:layout_width="70dp" android:layout_height="wrap_content"
+                android:inputType="number" android:text="8"
+                android:singleLine="true" android:textColor="@color/text"
+                android:backgroundTint="@color/stroke"
+                android:layout_marginLeft="8dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="GB（创建 qcow2 用）" android:textColor="@color/text_dim" android:textSize="12sp"/>
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="软盘A" android:textColor="@color/text_dim" android:textSize="12sp"
+            android:paddingTop="8dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/tv_fda"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:singleLine="true" android:ellipsize="middle"
+                android:textColor="@color/text" android:textSize="13sp"
+                android:text="（空）"/>
+            <Button android:id="@+id/btn_fda_import" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/import_fda"/>
+            <Button android:id="@+id/btn_fda_clear" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="6dp"
+                android:text="@string/clear_slot"/>
+        </LinearLayout>
+
+        <CheckBox android:id="@+id/cb_nic"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="用户态网络 slirp（guest DNS 自动配置）"
+            android:textColor="@color/text" android:textSize="13sp"
+            android:paddingTop="6dp" android:checked="true"/>
+        <CheckBox android:id="@+id/cb_tablet"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="USB 平板鼠标（触摸=绝对定位，推荐）"
+            android:textColor="@color/text" android:textSize="13sp" android:checked="true"/>
+        <CheckBox android:id="@+id/cb_shared"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="9p 共享目录（guest 挂载 tag=host9p）"
+            android:textColor="@color/text" android:textSize="13sp"/>
+        <CheckBox android:id="@+id/cb_snapshot"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="临时模式（-snapshot，改动不写回镜像）"
+            android:textColor="@color/text" android:textSize="13sp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="额外 QEMU 参数（空格分隔）" android:textColor="@color/text_dim"
+            android:textSize="12sp" android:paddingTop="8dp"/>
+        <EditText android:id="@+id/et_extra"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:singleLine="true" android:textSize="13sp"
+            android:textColor="@color/text" android:backgroundTint="@color/stroke"/>
+    </LinearLayout>
+</ScrollView>

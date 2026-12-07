@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingLeft="14dp" android:paddingRight="14dp"
+        android:paddingTop="10dp" android:paddingBottom="10dp">
+        <TextView android:id="@+id/tv_title"
+            android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:singleLine="true" android:ellipsize="end"
+            android:textColor="@color/text" android:textSize="16sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tv_state"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="启动中…"
+            android:textColor="@color/warn" android:textSize="13sp"
+            android:paddingRight="8dp"/>
+    </LinearLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:paddingLeft="10dp" android:paddingRight="10dp">
+        <LinearLayout
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btn_pause" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="暂停"/>
+            <Button android:id="@+id/btn_cad" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp" android:text="Ctrl+Alt+Del"/>
+            <Button android:id="@+id/btn_kbd" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp" android:text="键盘"/>
+            <Button android:id="@+id/btn_text" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp" android:text="输文本"/>
+            <Button android:id="@+id/btn_cd" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp" android:text="光盘"/>
+            <Button android:id="@+id/btn_serial" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp" android:text="串口"/>
+            <Button android:id="@+id/btn_shot" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp" android:text="截图"/>
+            <Button android:id="@+id/btn_log" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp" android:text="日志"/>
+            <Button android:id="@+id/btn_power" style="@style/BtnSmall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp" android:text="电源"/>
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <FrameLayout
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1">
+        <io.github.twomaocean.andqemu.VncView
+            android:id="@+id/vnc"
+            android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <ScrollView
+            android:id="@+id/serial_panel"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone"
+            android:background="@color/bg2"
+            android:padding="10dp"
+            android:scrollbars="none">
+            <TextView
+                android:id="@+id/serial_out"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="#B9E4B9" android:textSize="12sp"
+                android:fontFamily="monospace"
+                android:textIsSelectable="true"/>
+        </ScrollView>
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/accent"/>
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/input_bar"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:padding="8dp" android:visibility="gone">
+        <EditText
+            android:id="@+id/et_in"
+            android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:hint="发送到串口（Enter 发送）"
+            android:textColor="@color/text" android:textColorHint="@color/text_dim"
+            android:textSize="13sp" android:singleLine="true"
+            android:imeOptions="actionSend"
+            android:backgroundTint="@color/stroke"/>
+        <Button
+            android:id="@+id/btn_send"
+            style="@style/BtnSmall"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:text="发送"/>
+    </LinearLayout>
+</LinearLayout>

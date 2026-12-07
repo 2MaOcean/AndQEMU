@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AndQEMU</string>
+    <string name="subtitle">QEMU 虚拟机（TCG）</string>
+    <string name="btn_new">＋ 新建虚拟机</string>
+    <string name="btn_start">启动</string>
+    <string name="hint_no_vm">还没有虚拟机\n点下方按钮创建第一台</string>
+    <string name="import_iso">导入光盘 ISO</string>
+    <string name="import_hda">导入硬盘镜像</string>
+    <string name="import_fda">导入软盘</string>
+    <string name="create_disk">创建 qcow2</string>
+    <string name="clear_slot">清除</string>
+</resources>

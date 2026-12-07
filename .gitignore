@@ -1,0 +1,11 @@
+# 构建产物
+build/
+out/
+stage/
+app/jniLibs/
+app/assets/pcbios.zip
+ci/work/
+*.log
+
+# 本地杂物
+.DS_Store
