@@ -55,14 +55,19 @@ get_tar() { # get_tar <规范目录名> <url> [备选...] → 解压到 $W/<规�
   [ -d "$d" ] || { echo "FATAL: 解压失败 $name" >&2; return 1; }
 }
 
-mopt() { # mopt <srcdir> <k=v>... — 只保留目标工程 meson 真正存在的选项
+mopt() { # mopt <srcdir> <k=v>... — 只保留目标工程 meson 真正存在的选项（提示走 stderr，防止污染命令替换）
   local src="$1"; shift
   local of="$src/meson_options.txt"
   [ -f "$of" ] || of="$src/meson.options"
   local out="" kv n
   for kv in "$@"; do
     n="${kv%%=*}"
-    if [ -f "$of" ] && grep -q "option('$n'" "$of"; then out+=" -D$kv"; else echo "  (跳过不存在选项: $n)"; fi
+    # 兼容两种声明风格：单行 option('name',... 与多行 option(\n  'name',
+    if [ -f "$of" ] && grep -qE "(option\('$n')|(^[[:space:]]*'$n',)" "$of"; then
+      out="$out -D$kv"
+    else
+      echo "  (跳过不存在选项: $n)" >&2
+    fi
   done
   echo "$out"
 }
@@ -153,13 +158,13 @@ log "6/10 pixman"
 get_tar pixman https://www.x.org/releases/individual/lib/pixman-0.44.2.tar.gz \
                https://gitlab.freedesktop.org/pixman/pixman/-/archive/pixman-0.44.2/pixman-pixman-0.44.2.tar.gz
 meson_build "$W/pixman" "$W/pixman-build" \
-  $(mopt "$W/pixman" tests=false demos=false gtk=disabled libpng=disabled)
+  $(mopt "$W/pixman" tests=disabled demos=disabled gtk=disabled libpng=disabled)
 
 # ---------- 7. glib（先 host 出工具，再交叉编译） ----------
 log "7/10 glib 2.90.2"
 get_tar glib https://download.gnome.org/sources/glib/2.90/glib-2.90.2.tar.xz
 GLIBOPTS=$(mopt "$W/glib" tests=false introspection=disabled documentation=disabled \
-  man-pages=disabled libmount=disabled selinux=disabled installed_tests=false glib_debug=disabled nls=disabled)
+  man-pages=disabled libmount=disabled selinux=disabled installed_tests=false glib_debug=false nls=disabled)
 echo "glib 选项:$GLIBOPTS"
 # 7a. host（提供 glib-compile-resources / gdbus-codegen 等构建工具）
 if [ ! -x "$W/stage-host/bin/glib-compile-resources" ]; then
