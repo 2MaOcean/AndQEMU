@@ -113,14 +113,18 @@ get_tar libiconv https://mirrors.kernel.org/gnu/libiconv/libiconv-1.17.tar.gz \
 # ---------- 3. libandroid-support（termux 垫片：locale/multibyte） ----------
 log "3/10 libandroid-support"
 get_tar libandroid-support https://github.com/termux/libandroid-support/archive/refs/tags/v29.tar.gz
+get_tar wcwidth https://github.com/termux/wcwidth/archive/refs/tags/v4.tar.gz
 ( cd "$W/libandroid-support" && [ -f "$STAGE/lib/libandroid-support.a" ] || {
+  # wcwidth.c 在单独仓库（archive 里子模块为空）
+  [ -f src/wcwidth.c ] || cp "$W/wcwidth/wcwidth.c" src/
   mkdir -p objects
-  for c in src/*.c; do
-    "$TC" -std=c99 -O2 -fPIC -Iinclude -c "$c" -o "objects/$(basename "$c").o"
+  # 源码在 src/musl-ctype/ 与 src/musl-multibyte/ 子目录，需递归 find
+  find src -type f -name '*.c' | while read -r c; do
+    o="objects/$(echo "$c" | sed 's|^src/||;s|/|_|g;s|\.c$||').o"
+    "$TC" -std=c99 -O2 -fPIC -Isrc -Isrc/musl-multibyte -Isrc/musl-ctype -c "$c" -o "$o"
   done
   "$NB/llvm-ar" rcu libandroid-support.a objects/*.o
   cp libandroid-support.a "$STAGE/lib/"
-  cp -a include/* "$STAGE/include/" 2>/dev/null || true
 } )
 
 # ---------- 4. libffi ----------
