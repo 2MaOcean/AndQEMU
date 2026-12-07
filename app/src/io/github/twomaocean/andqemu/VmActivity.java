@@ -64,6 +64,7 @@ public class VmActivity extends Activity implements VncView.Listener {
         ((TextView) findViewById(R.id.tv_title)).setText(cfg.name + " · "
                 + ("i386".equals(cfg.arch) ? "i386" : "x86_64") + " · " + cfg.memMB + "MB");
         vncView.setListener(this);
+        vncView.requestFocus();
 
         btnPause.setOnClickListener(v -> togglePause());
         findViewById(R.id.btn_cad).setOnClickListener(v -> vncView.ctrlAltDel());
