@@ -53,7 +53,7 @@ if [ ! -f config-host.mak ]; then
     --ar="$NB/llvm-ar" --nm="$NB/llvm-nm" \
     --objcopy="$NB/llvm-objcopy" --strip="$NB/llvm-strip" \
     --extra-cflags="-I$STAGE/include -O2" \
-    --extra-ldflags="-L$STAGE/lib -Wl,-z,max-page-size=16384" \
+    --extra-ldflags="-L$STAGE/lib -Wl,--start-group -lglib-2.0 -lgobject-2.0 -lgio-2.0 -lgmodule-2.0 -lgthread-2.0 -lffi -lpcre2-8 -lpixman-1 -lslirp -liconv -lcharset -lz -landroid-shmem -llog -l:libandroid-setjmp.a -Wl,--end-group -Wl,-z,max-page-size=16384" \
     --target-list=x86_64-softmmu,i386-softmmu \
     --enable-vnc --disable-vnc-sasl --disable-vnc-jpeg \
     --enable-iconv --enable-virtfs --enable-slirp=system \
