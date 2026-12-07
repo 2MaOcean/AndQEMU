@@ -163,8 +163,8 @@ meson_build "$W/pixman" "$W/pixman-build" \
 # ---------- 7. glib（先 host 出工具，再交叉编译） ----------
 log "7/10 glib 2.90.2"
 get_tar glib https://download.gnome.org/sources/glib/2.90/glib-2.90.2.tar.xz
-GLIBOPTS=$(mopt "$W/glib" tests=false introspection=disabled documentation=disabled \
-  man-pages=disabled libmount=disabled selinux=disabled installed_tests=false glib_debug=false nls=disabled)
+GLIBOPTS=$(mopt "$W/glib" tests=false introspection=disabled documentation=false \
+  man-pages=disabled libmount=disabled selinux=disabled installed_tests=false glib_debug=disabled nls=disabled)
 echo "glib 选项:$GLIBOPTS"
 # 7a. host（提供 glib-compile-resources / gdbus-codegen 等构建工具）
 if [ ! -x "$W/stage-host/bin/glib-compile-resources" ]; then
