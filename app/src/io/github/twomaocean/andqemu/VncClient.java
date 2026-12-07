@@ -33,6 +33,7 @@ public class VncClient {
     private final Object outLock = new Object();
     private volatile Socket sock;
     private volatile boolean stop;
+    private InputStream pin;
     private DataInputStream in;
     private OutputStream out;
     private Thread thread;
@@ -110,7 +111,9 @@ public class VncClient {
             sock.connect(new InetSocketAddress(host, port), 4000);
             sock.setTcpNoDelay(true);
             InputStream is = sock.getInputStream();
-            in = new DataInputStream(new BufferedInputStream(is, 1 << 18));
+            java.io.PushbackInputStream pb = new java.io.PushbackInputStream(new BufferedInputStream(is, 1 << 18), 8);
+            pin = pb;
+            in = new DataInputStream(pb);
             out = sock.getOutputStream();
 
             byte[] ver = new byte[12];
@@ -133,8 +136,16 @@ public class VncClient {
             if (!hasNone) throw new IOException("服务端不支持 None 认证");
             out.write(1);
             out.flush();
-            int result = in.readInt();
-            if (result != 0) throw new IOException("认证失败");
+            // RFB 3.8 None 认证：多数服务端（含 QEMU）会发 SecurityResult=0，
+            // 个别不发。读 4 字节，全 0 视为 SecurityResult，否则回退。
+            byte[] maybe = new byte[4];
+            in.readFully(maybe);
+            if (!(maybe[0] == 0 && maybe[1] == 0 && maybe[2] == 0 && maybe[3] == 0)) {
+                if (!(pin instanceof java.io.PushbackInputStream)) {
+                    throw new IOException("内部流错误");
+                }
+                ((java.io.PushbackInputStream) pin).unread(maybe);
+            }
             out.write(1); // ClientInit: shared
             out.flush();
 

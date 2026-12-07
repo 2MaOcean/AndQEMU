@@ -46,7 +46,9 @@ get_tar() { # get_tar <规范目录名> <url> [备选...] → 解压到 $W/<规�
   [ -d "$d" ] && { echo "复用 $name"; return 0; }
   local f="$W/dl.tar.bin" top
   fetch "$f" "$@"
-  top=$(tar -tf "$f" 2>/dev/null | head -1 | cut -d/ -f1)
+  echo "  包大小: $(stat -c%s "$f" 2>/dev/null || echo '?') 字节"
+  # 注意：不能用 head -1（SIGPIPE 会令 tar 以 exit 2 死掉，配合 pipefail 杀死整个脚本）
+  top=$(tar -tf "$f" 2>/dev/null | sed -n '1p' | cut -d/ -f1) || true
   tar -xf "$f" -C "$W"
   rm -f "$f"
   if [ "$top" != "$name" ] && [ -d "$W/$top" ]; then mv "$W/$top" "$d"; fi
@@ -170,7 +172,7 @@ export PATH="$W/stage-host/bin:$PATH"
     done
     grep -rl '@TERMUX_PREFIX@' . 2>/dev/null | while read -r f; do
       sed -i 's|@TERMUX_PREFIX@|/data/local/tmp/andqemu|g' "$f"
-    done
+    done || true
     touch .patched
   fi )
 meson_build "$W/glib" "$W/glib-build" $GLIBOPTS
@@ -205,5 +207,6 @@ log "10/10 setjmp-aarch64"
 
 # ---------- 汇总 ----------
 log "依赖构建完成"
-ls "$STAGE/lib"/*.a | sed 's|.*/||'
-echo "pc 文件:"; ls "$STAGE/lib/pkgconfig" 2>/dev/null | sed 's|^|  |'
+ls "$STAGE/lib"/*.a 2>/dev/null | sed 's|.*/||' || true
+echo "pc 文件:"
+ls "$STAGE/lib/pkgconfig" 2>/dev/null | sed 's|^|  |' || true
