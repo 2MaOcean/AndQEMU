@@ -43,6 +43,9 @@ fi
 
 # ---------- 3. configure + ninja ----------
 mkdir -p build && cd build
+# QEMU 11 的 configure 已瘦身：binutils 工具改为环境变量解析（AR/NM/OBJCOPY/STRIP）
+export AR="$NB/llvm-ar" NM="$NB/llvm-nm" OBJCOPY="$NB/llvm-objcopy" STRIP="$NB/llvm-strip"
+export RANLIB="$NB/llvm-ranlib" LD="$TC" AS="$TC"
 if [ ! -f config-host.mak ]; then
   PKG_CONFIG_LIBDIR="$STAGE/lib/pkgconfig:$STAGE/share/pkgconfig" \
   ../configure \
@@ -50,24 +53,24 @@ if [ ! -f config-host.mak ]; then
     --cpu=aarch64 \
     --host-cc=gcc \
     --cc="$TC" --cxx="$TCXX" --objcc="$TC" \
-    --ar="$NB/llvm-ar" --nm="$NB/llvm-nm" \
-    --objcopy="$NB/llvm-objcopy" --strip="$NB/llvm-strip" \
     --extra-cflags="-I$STAGE/include -O2" \
     --extra-ldflags="-L$STAGE/lib -Wl,--start-group -lglib-2.0 -lgobject-2.0 -lgio-2.0 -lgmodule-2.0 -lgthread-2.0 -lffi -lpcre2-8 -lpixman-1 -lslirp -liconv -lcharset -lz -landroid-shmem -llog -l:libandroid-setjmp.a -Wl,--end-group -Wl,-z,max-page-size=16384" \
     --target-list=x86_64-softmmu,i386-softmmu \
     --enable-vnc --disable-vnc-sasl --disable-vnc-jpeg \
-    --enable-iconv --enable-virtfs --enable-slirp=system \
+    --enable-iconv --enable-virtfs --enable-slirp \
     --disable-docs --disable-guest-agent --disable-stack-protector \
     --disable-gnutls --disable-nettle --disable-gcrypt --disable-auth-pam \
     --disable-sdl --disable-gtk --disable-vte --disable-curses --disable-opengl \
     --disable-xen --disable-seccomp --disable-libusb --disable-usb-redir --disable-spice \
-    --disable-libssh --disable-curl --disable-libnfs --disable-libiscsi --disable-rbd --disable-glusterfs \
+    --disable-libssh --disable-curl --disable-libnfs --disable-libiscsi --disable-rbd \
     --disable-bzip2 --disable-lzo --disable-snappy --disable-lzfse --disable-zstd \
     --disable-numa --disable-capstone --disable-fdt \
     --disable-vhost-user --disable-vhost-user-blk-server \
     --audio-drv-list= \
+    --wrap-mode=nofallback \
     --with-pkgversion=AndQEMU
 fi
+grep -i "slirp" config-host.mak || true
 ninja -j$JOBS qemu-system-x86_64 qemu-system-i386 qemu-img
 
 # ---------- 4. 汇总 jniLibs（可执行改名 lib*.so，装到 nativeLibraryDir 即可 exec） ----------

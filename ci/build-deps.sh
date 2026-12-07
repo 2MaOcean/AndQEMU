@@ -176,6 +176,11 @@ export PATH="$W/stage-host/bin:$PATH"
 ( cd "$W/glib"
   if [ ! -f .patched ]; then
     for p in "$REPO"/ci/glib-patches/*.patch; do
+      # 防御：跳过无效文件（如上游删除后误存的 404 JSON）
+      if head -c 1 "$p" | grep -q '{'; then
+        echo "跳过无效补丁 $(basename "$p")"
+        continue
+      fi
       echo "应用 glib 补丁 $(basename "$p")"
       patch -p1 < "$p"
     done
