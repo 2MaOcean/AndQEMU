@@ -160,6 +160,17 @@ get_tar pixman https://www.x.org/releases/individual/lib/pixman-0.44.2.tar.gz \
 meson_build "$W/pixman" "$W/pixman-build" \
   $(mopt "$W/pixman" tests=disabled demos=disabled gtk=disabled libpng=disabled)
 
+# ---------- 6b. libintl 垫片（bionic 无 gettext） ----------
+log "6b/10 libintl shim"
+if [ ! -f "$STAGE/lib/libintl.a" ]; then
+  mkdir -p "$W/intl-shim" && cd "$W/intl-shim"
+  cp "$REPO"/ci/shim/libintl.h "$REPO"/ci/shim/libintl.c .
+  "$TC" -O2 -fPIC -c libintl.c -o libintl.o
+  "$NB/llvm-ar" rcs libintl.a libintl.o
+  cp libintl.a "$STAGE/lib/"
+  cp libintl.h "$STAGE/include/"
+fi
+
 # ---------- 7. glib（先 host 出工具，再交叉编译） ----------
 log "7/10 glib 2.90.2"
 get_tar glib https://download.gnome.org/sources/glib/2.90/glib-2.90.2.tar.xz
@@ -187,10 +198,10 @@ export PATH="$W/stage-host/bin:$PATH"
     grep -rl '@TERMUX_PREFIX@' . 2>/dev/null | while read -r f; do
       sed -i 's|@TERMUX_PREFIX@|/data/local/tmp/andqemu|g' "$f"
     done || true
-    # glib 2.90.2 无条件 glib_conf.set('ENABLE_NLS', 1) → glibintl.h #include <libintl.h>，bionic 没有。
-    # 注意必须【整行删除】而不是置 0：config.h 会生成 #define ENABLE_NLS 0，
-    # 而 glibintl.h 用 #ifdef 判断（0 也算已定义）。删除后 config.h 为 #undef，走 no-op 宏分支。
-    sed -i "/glib_conf.set('ENABLE_NLS', 1)/d" meson.build
+    # gettext：bionic 无 libintl.h。方案 = proxy-libintl 式垫片（ci/shim，真头文件 + no-op 静态库），
+    # 保留 ENABLE_NLS=1 默认值（glibintl.h enabled 分支只有声明无宏，与垫片头不冲突）。
+    # termux 补丁把 libintl_deps 置空 → 改回 find_library('intl')，让 glib 自身链接垫片。
+    sed -i 's/libintl_deps = \[\]/libintl_deps = cc.find_library('"'"'intl'"'"', required: false)/' meson.build
     touch .patched
   fi )
 meson_build "$W/glib" "$W/glib-build" $GLIBOPTS
