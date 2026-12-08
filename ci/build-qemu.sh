@@ -46,6 +46,8 @@ mkdir -p build && cd build
 # QEMU 11 的 configure 已瘦身：binutils 工具改为环境变量解析（AR/NM/OBJCOPY/STRIP）
 export AR="$NB/llvm-ar" NM="$NB/llvm-nm" OBJCOPY="$NB/llvm-objcopy" STRIP="$NB/llvm-strip"
 export RANLIB="$NB/llvm-ranlib" LD="$TC" AS="$TC"
+# cross file 会写 ${cross_prefix}pkg-config（NDK 无此名），用 PKG_CONFIG 环境变量覆盖
+export PKG_CONFIG="$STAGE/bin/pkg-config"
 if [ ! -f config-host.mak ]; then
   PKG_CONFIG_LIBDIR="$STAGE/lib/pkgconfig:$STAGE/share/pkgconfig" \
   ../configure \
