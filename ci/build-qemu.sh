@@ -71,7 +71,8 @@ if [ ! -f config-host.mak ]; then
     --host-cc=gcc \
     --cc="$TC" --cxx="$TCXX" --objcc="$TC" \
     --extra-cflags="-I$STAGE/include -O2" \
-    --extra-ldflags="-L$STAGE/lib -Wl,--whole-archive -lglib-2.0 -lgobject-2.0 -lgio-2.0 -lgmodule-2.0 -lgthread-2.0 -lffi -lintl -lpcre2-8 -lpixman-1 -lslirp -liconv -lcharset -lz -landroid-shmem -l:libandroid-setjmp.a -Wl,--no-whole-archive -llog -Wl,-z,max-page-size=16384" \
+    --extra-ldflags="-L$STAGE/lib -Wl,--whole-archive -lglib-2.0 -lgobject-2.0 -lgio-2.0 -lgmodule-2.0 -lgthread-2.0 -lffi -lintl -lpcre2-8 -lpixman-1 -lslirp -liconv -lz -landroid-shmem -l:libandroid-setjmp.a -Wl,--no-whole-archive -llog -Wl,-z,max-page-size=16384" \
+    # 注：不能加 -lcharset —— libiconv.a 已内含 localcharset.o，whole-archive 会撞重复符号
     --target-list=x86_64-softmmu,i386-softmmu \
     --enable-vnc --disable-vnc-sasl --disable-vnc-jpeg \
     --enable-iconv --enable-virtfs --enable-slirp \
