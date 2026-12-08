@@ -67,8 +67,9 @@ if [ ! -f config-host.mak ]; then
     --disable-numa --disable-capstone --disable-fdt \
     --disable-vhost-user --disable-vhost-user-blk-server \
     --audio-drv-list= \
-    --wrap-mode=nofallback \
     --with-pkgversion=AndQEMU
+    # 注：--wrap-mode 不是 configure 用户选项（内部才用）；meson 依赖解析本来就
+    # 系统 pkg-config 优先，stage 里有 slirp.pc 即可保证用打补丁的系统 libslirp。
 fi
 grep -i "slirp" config-host.mak || true
 ninja -j$JOBS qemu-system-x86_64 qemu-system-i386 qemu-img
