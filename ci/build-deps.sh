@@ -187,9 +187,10 @@ export PATH="$W/stage-host/bin:$PATH"
     grep -rl '@TERMUX_PREFIX@' . 2>/dev/null | while read -r f; do
       sed -i 's|@TERMUX_PREFIX@|/data/local/tmp/andqemu|g' "$f"
     done || true
-    # glib 2.90.2 无条件定义 ENABLE_NLS=1 → glibintl.h include <libintl.h>，bionic 没有。
-    # 置 0 后 glibintl.h 走 no-op 宏分支，gettext 系列全部内联为恒等，无需 libintl。
-    sed -i "s/glib_conf.set('ENABLE_NLS', 1)/glib_conf.set('ENABLE_NLS', 0)/" meson.build
+    # glib 2.90.2 无条件 glib_conf.set('ENABLE_NLS', 1) → glibintl.h #include <libintl.h>，bionic 没有。
+    # 注意必须【整行删除】而不是置 0：config.h 会生成 #define ENABLE_NLS 0，
+    # 而 glibintl.h 用 #ifdef 判断（0 也算已定义）。删除后 config.h 为 #undef，走 no-op 宏分支。
+    sed -i "/glib_conf.set('ENABLE_NLS', 1)/d" meson.build
     touch .patched
   fi )
 meson_build "$W/glib" "$W/glib-build" $GLIBOPTS
