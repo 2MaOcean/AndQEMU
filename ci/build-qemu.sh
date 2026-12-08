@@ -51,6 +51,7 @@ if [ ! -f config-host.mak ]; then
   ../configure \
     --prefix="$PWD/install" \
     --cpu=aarch64 \
+    --cross-prefix=aarch64-linux-android- \
     --host-cc=gcc \
     --cc="$TC" --cxx="$TCXX" --objcc="$TC" \
     --extra-cflags="-I$STAGE/include -O2" \
