@@ -46,12 +46,13 @@ fi
 
 # ---------- 2.5 librt 垫片 ----------
 # qemu meson 硬性 find_library('rt')（clock_gettime 等），bionic 全在 libc 里、无 librt
+# 注意用子 shell —— 不能泄漏 cwd（否则后面 cd build 后 ../configure 找不到）
 if [ ! -f "$STAGE/lib/librt.a" ]; then
-  mkdir -p "$W/rt-stub" && cd "$W/rt-stub"
-  echo "static int __andqemu_rt_stub;" > stub.c
-  "$TC" -O2 -c stub.c -o stub.o
-  "$NB/llvm-ar" rcs librt.a stub.o
-  cp librt.a "$STAGE/lib/"
+  ( mkdir -p "$W/rt-stub" && cd "$W/rt-stub"
+    echo "static int __andqemu_rt_stub;" > stub.c
+    "$TC" -O2 -c stub.c -o stub.o
+    "$NB/llvm-ar" rcs librt.a stub.o
+    cp librt.a "$STAGE/lib/" )
 fi
 
 # ---------- 3. configure + ninja ----------
