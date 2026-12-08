@@ -216,6 +216,9 @@ meson_build "$W/libslirp" "$W/libslirp-build"
 log "9/10 android-shmem"
 get_tar android-shmem https://github.com/termux/libandroid-shmem/archive/refs/tags/v0.7.tar.gz
 ( cd "$W/android-shmem" && [ -f "$STAGE/lib/libandroid-shmem.a" ] || {
+  # 原版 shmem.c 缺 fcntl.h（open/O_RDWR），且 NDK 原版 paths.h 无 _PATH_TMP
+  # （termux 是靠自家魔改 sysroot 才编过的）
+  sed -i 's|#include <paths.h>|#include <fcntl.h>\n#include <paths.h>\n#ifndef _PATH_TMP\n#define _PATH_TMP "/data/local/tmp/"\n#endif|' shmem.c
   make libandroid-shmem.a CC="$TC" AR="$NB/llvm-ar" CFLAGS="-fpic -std=c11 -O2 -Wall"
   cp libandroid-shmem.a "$STAGE/lib/"
   mkdir -p "$STAGE/include/sys"
