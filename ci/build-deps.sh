@@ -230,7 +230,11 @@ log "10/10 setjmp-aarch64"
 ( cd "$W" && [ -f "$STAGE/lib/libandroid-setjmp.a" ] || {
   mkdir -p setjmp-build/private
   cp "$REPO"/ci/setjmp/setjmp.S setjmp-build/
-  cp "$REPO"/ci/setjmp/private-*.h setjmp-build/private/
+  # 文件名 private-xxx.h 必须映射为 private/xxx.h（setjmp.S 用 <private/xxx.h> 引用）
+  for h in "$REPO"/ci/setjmp/private-*.h; do
+    b=$(basename "$h")
+    cp "$h" "setjmp-build/private/${b#private-}"
+  done
   cd setjmp-build
   "$TC" -c setjmp.S -I. -o setjmp.o
   "$NB/llvm-ar" rcs libandroid-setjmp.a setjmp.o
