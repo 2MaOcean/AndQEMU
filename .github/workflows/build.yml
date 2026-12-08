@@ -47,6 +47,7 @@ jobs:
             stage
             ci/work
           key: andqemu-deps-v2-${{ env.NDK_VER }}-${{ hashFiles('ci/build-deps.sh', 'ci/patch-slirp.py', 'ci/cross-aarch64.ini') }}
+          save-always: true
 
       - name: Build dependencies (glib/pixman/pcre2/slirp/shmem…)
         run: bash ci/build-deps.sh "$HOME/android-ndk-${NDK_VER}"
