@@ -63,6 +63,9 @@ export RANLIB="$NB/llvm-ranlib" LD="$TC" AS="$TC"
 # cross file 会写 ${cross_prefix}pkg-config（NDK 无此名），用 PKG_CONFIG 环境变量覆盖
 export PKG_CONFIG="$STAGE/bin/pkg-config"
 if [ ! -f config-host.mak ]; then
+  # 注意：configure 续行参数之间不能插注释行（反斜杠续行会把注释并进上一命令）
+  # 注：不能加 -lcharset —— libiconv.a 已内含 localcharset.o，whole-archive 会撞重复符号
+  # 注：--wrap-mode 不是 configure 用户选项；meson 依赖解析本就 pkg-config 优先
   PKG_CONFIG_LIBDIR="$STAGE/lib/pkgconfig:$STAGE/share/pkgconfig" \
   ../configure \
     --prefix="$PWD/install" \
@@ -72,7 +75,6 @@ if [ ! -f config-host.mak ]; then
     --cc="$TC" --cxx="$TCXX" --objcc="$TC" \
     --extra-cflags="-I$STAGE/include -O2" \
     --extra-ldflags="-L$STAGE/lib -Wl,--whole-archive -lglib-2.0 -lgobject-2.0 -lgio-2.0 -lgmodule-2.0 -lgthread-2.0 -lffi -lintl -lpcre2-8 -lpixman-1 -lslirp -liconv -lz -landroid-shmem -l:libandroid-setjmp.a -Wl,--no-whole-archive -lm -llog -Wl,-z,max-page-size=16384" \
-    # 注：不能加 -lcharset —— libiconv.a 已内含 localcharset.o，whole-archive 会撞重复符号
     --target-list=x86_64-softmmu,i386-softmmu \
     --enable-vnc --disable-vnc-sasl --disable-vnc-jpeg \
     --enable-iconv --enable-virtfs --enable-slirp \
