@@ -19,16 +19,19 @@ export PATH="$NB:$PATH"
 
 # ---------- 1. 源码 ----------
 QDIR="$W/qemu-$QEMU_VER"
-if [ ! -d "$QDIR" ]; then
+if [ ! -x "$QDIR/configure" ]; then
+  rm -rf "$QDIR" "$W/qemu.tar.xz"     # 清掉残缺的旧包/旧目录
   f="$W/qemu.tar.xz"
   for u in "https://download.qemu.org/qemu-$QEMU_VER.tar.xz" \
            "https://mirrors.edge.kernel.org/pub/linux/utils/system/qemu/qemu-$QEMU_VER.tar.xz"; do
     echo "下载 $u"
     curl -fsSL --retry 3 --connect-timeout 20 -o "$f" "$u" && break
   done
-  [ -s "$f" ]
+  echo "包大小: $(stat -c%s "$f" 2>/dev/null || echo 0)"
+  echo "2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458  $f" | sha256sum -c -   # termux 官方校验值
   tar -xJf "$f" -C "$W"
   rm -f "$f"
+  [ -x "$QDIR/configure" ] || { echo "FATAL: 解包不完整（缺 configure）" >&2; exit 1; }
 fi
 
 # ---------- 2. termux 安卓补丁集 ----------
