@@ -41,6 +41,16 @@ if [ ! -f .patched ]; then
   touch .patched
 fi
 
+# ---------- 2.5 librt 垫片 ----------
+# qemu meson 硬性 find_library('rt')（clock_gettime 等），bionic 全在 libc 里、无 librt
+if [ ! -f "$STAGE/lib/librt.a" ]; then
+  mkdir -p "$W/rt-stub" && cd "$W/rt-stub"
+  echo "static int __andqemu_rt_stub;" > stub.c
+  "$TC" -O2 -c stub.c -o stub.o
+  "$NB/llvm-ar" rcs librt.a stub.o
+  cp librt.a "$STAGE/lib/"
+fi
+
 # ---------- 3. configure + ninja ----------
 mkdir -p build && cd build
 # QEMU 11 的 configure 已瘦身：binutils 工具改为环境变量解析（AR/NM/OBJCOPY/STRIP）
